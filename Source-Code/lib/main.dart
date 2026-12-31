@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
-import 'services/preferences_service.dart';
+import 'providers/app_state.dart';
+import 'services/progress_storage_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final preferencesService = await PreferencesService.init();
-  runApp(MindoraApp(preferencesService: preferencesService));
+  final storage = await ProgressStorageService.init();
+  final appState = AppState(storage: storage);
+  await appState.hydrate(autoGuestFallback: true);
+  runApp(MindoraApp(appState: appState));
 }
