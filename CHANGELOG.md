@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [759056a] - 2026-12-31 11:37:35 IST
+
+- **Progression**: `7760ea3` --> `57ca154` --> `759056a`
+- **Old Commit Hash**: `7760ea3` (changelog commit: `57ca154`)
+- **New Commit Hash**: `759056a`
+- **Timestamp (IST)**: `2026-12-31 11:37:35 IST`
+- **Commit Message**: `feat(models): add HeritageCategory, HeritageTopic, and LearningFact models`
+
+### Progression Summary
+Created LearningFact, HeritageTopic, and HeritageCategory models with id, title, region, era, summary, tags, factText, example, and historicalContext.
+Added JSON serialization (toJson/fromJson), copyWith, and value equality across all heritage models.
+Exported models via heritage_models.dart and verified flutter analyze passes.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [7760ea3] - 2026-12-31 11:35:14 IST
 
 - **Progression**: `77537d1` --> `234dd0e` --> `7760ea3`
