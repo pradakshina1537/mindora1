@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [252c2f8] - 2026-12-31 11:56:21 IST
+
+- **Progression**: `235e123` --> `7cd6bf8` --> `252c2f8`
+- **Old Commit Hash**: `235e123` (changelog commit: `7cd6bf8`)
+- **New Commit Hash**: `252c2f8`
+- **Timestamp (IST)**: `2026-12-31 11:56:21 IST`
+- **Commit Message**: `feat(models): add LearnerProfile and ScoreboardEntry with PIN and guest mode`
+
+### Progression Summary
+Created LearnerProfile with 4-digit PIN hashing/verification, avatar binding, streak shields, and guest mode factory.
+Created ScoreboardEntry for local leaderboard scores, accuracy, completed quizzes, and streak days.
+Exported profile models via profile_models.dart.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [235e123] - 2026-12-31 11:53:55 IST
 
 - **Progression**: `c152a0a` --> `6b1e8af` --> `235e123`
