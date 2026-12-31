@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4457425] - 2026-12-31 12:38:14 IST
+
+- **Progression**: `964d833` --> `e728c4b` --> `4457425`
+- **Old Commit Hash**: `964d833` (changelog commit: `e728c4b`)
+- **New Commit Hash**: `4457425`
+- **Timestamp (IST)**: `2026-12-31 12:38:14 IST`
+- **Commit Message**: `feat(ui): build ScoreboardScreen and ProgressScreen with charts and badges`
+
+### Progression Summary
+Implemented ScoreboardScreen with XP rank progress card, SegmentedButton leaderboard (XP/Accuracy/Quizzes), top runs, and unlocked/locked badges grid.
+Implemented ProgressScreen with metric cards, 10-attempt ScoreTrendChart, CategoryMasteryCard breakdown, and recent quiz history.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [964d833] - 2026-12-31 12:37:16 IST
 
 - **Progression**: `8f00838` --> `16f5249` --> `964d833`
