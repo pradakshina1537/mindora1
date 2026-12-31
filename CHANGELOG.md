@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [964d833] - 2026-12-31 12:37:16 IST
+
+- **Progression**: `8f00838` --> `16f5249` --> `964d833`
+- **Old Commit Hash**: `8f00838` (changelog commit: `16f5249`)
+- **New Commit Hash**: `964d833`
+- **Timestamp (IST)**: `2026-12-31 12:37:16 IST`
+- **Commit Message**: `feat(ui): build custom-painted ScoreTrendChart and CategoryMasteryCard`
+
+### Progression Summary
+Built ScoreTrendChart with CustomPainter rendering recent quiz accuracy polylines, gradient fill, and 0/50/100% guides.
+Built CategoryMasteryCard with a custom-painted radial mastery arc ring and topic study counts.
+Verified static analysis passes cleanly.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [8f00838] - 2026-12-31 12:36:38 IST
 
 - **Progression**: `462396a` --> `5a6e7ef` --> `8f00838`
