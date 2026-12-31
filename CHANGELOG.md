@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e8ceb3e] - 2026-12-31 12:19:39 IST
+
+- **Progression**: `a9a1d63` --> `282c810` --> `e8ceb3e`
+- **Old Commit Hash**: `a9a1d63` (changelog commit: `282c810`)
+- **New Commit Hash**: `e8ceb3e`
+- **Timestamp (IST)**: `2026-12-31 12:19:39 IST`
+- **Commit Message**: `test(state): add unit tests for AppState auth, filtering, mastery, and leaderboard`
+
+### Progression Summary
+Added app_state_test.dart testing PIN/guest sign-in, state rehydration, live nested-fact filtering, category mastery, improvement deltas, streak shields, and leaderboard sorting.
+Confirmed all 4 test groups pass.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [a9a1d63] - 2026-12-31 12:19:38 IST
 
 - **Progression**: `9a47547` --> `42ca464` --> `a9a1d63`
