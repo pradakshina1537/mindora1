@@ -1,30 +1,27 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:mindora/main.dart';
+import 'package:mindora/app.dart';
+import 'package:mindora/services/preferences_service.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('MindoraApp renders welcome shell and persists theme mode', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefsService = await PreferencesService.init();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(MindoraApp(preferencesService: prefsService));
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    expect(find.text('Mindora'), findsOneWidget);
+    expect(find.text('Welcome to Mindora'), findsOneWidget);
+    expect(prefsService.themeModeName, 'system');
+
+    await tester.tap(find.byIcon(Icons.brightness_auto_outlined));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(prefsService.themeModeName, 'light');
+    expect(find.byIcon(Icons.light_mode_outlined), findsOneWidget);
   });
 }
