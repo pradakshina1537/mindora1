@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d9988b5] - 2026-12-31 12:21:00 IST
+
+- **Progression**: `e8ceb3e` --> `2fe42b0` --> `d9988b5`
+- **Old Commit Hash**: `e8ceb3e` (changelog commit: `2fe42b0`)
+- **New Commit Hash**: `d9988b5`
+- **Timestamp (IST)**: `2026-12-31 12:21:00 IST`
+- **Commit Message**: `feat(ui): build archival DailySpotlightCard and TopicCard widgets`
+
+### Progression Summary
+Created shared archival badge and balanced Read/Flashcards action-bar helpers in fieldbook_badges.dart.
+Implemented DailySpotlightCard with antique-gold accent header, region/era badges, studied checkmark, one-tap bookmark, and preview excerpt.
+Implemented TopicCard in an archival fieldbook layout with one-tap bookmarking, studied status, and balanced actions.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [e8ceb3e] - 2026-12-31 12:19:39 IST
 
 - **Progression**: `a9a1d63` --> `282c810` --> `e8ceb3e`
