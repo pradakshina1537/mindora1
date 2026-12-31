@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2d0e697] - 2026-12-31 12:31:40 IST
+
+- **Progression**: `c083e25` --> `6e548e9` --> `2d0e697`
+- **Old Commit Hash**: `c083e25` (changelog commit: `6e548e9`)
+- **New Commit Hash**: `2d0e697`
+- **Timestamp (IST)**: `2026-12-31 12:31:40 IST`
+- **Commit Message**: `feat(ui): build QuizSetupScreen with mode, tier, and count controls`
+
+### Progression Summary
+Implemented QuizSetupScreen supporting Mixed or per-category pools, Practice/Timed/Mistake Review modes, and Easy/Medium/Hard tiers.
+Added 10/20/30 count chips, Slider control, live pool counter, and pinned Start Quiz button.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [c083e25] - 2026-12-31 12:31:39 IST
 
 - **Progression**: `3f6e666` --> `187249d` --> `c083e25`
