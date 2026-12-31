@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/benchmark_scholars_data.dart';
 import '../data/heritage_topic_data.dart';
+
+export '../data/benchmark_scholars_data.dart';
 import '../models/heritage_models.dart';
 import '../models/profile_models.dart';
 import '../models/quiz_models.dart';
@@ -438,6 +441,155 @@ class AppState extends ChangeNotifier {
     _refreshActiveSnapshot(uid);
     notifyListeners();
     return result;
+  }
+
+  // --- Mastery, Improvement Deltas, Streak Shields & Leaderboard ---
+
+  int totalCountForCategory(String categoryId) =>
+      HeritageTopicData.topicsForCategory(categoryId).length;
+
+  int studiedCountForCategory(String categoryId) {
+    final topics = HeritageTopicData.topicsForCategory(categoryId);
+    return topics.where((t) => _studiedTopicIds.contains(t.id)).length;
+  }
+
+  /// Mastery percentage (0–100) combining studied topics (50%) and quiz
+  /// accuracy (50%) within [categoryId].
+  double masteryForCategory(String categoryId) {
+    final topics = HeritageTopicData.topicsForCategory(categoryId);
+    if (topics.isEmpty) return 0.0;
+
+    final studiedRatio = studiedCountForCategory(categoryId) / topics.length;
+    final catAttempts = _quizAttempts
+        .where((a) => a.categoryId == categoryId && a.totalQuestions > 0)
+        .toList(growable: false);
+
+    if (catAttempts.isEmpty) {
+      return (studiedRatio * 50.0).clamp(0.0, 100.0);
+    }
+
+    final avgAccuracy = catAttempts
+            .map((a) => a.accuracy)
+            .reduce((a, b) => a + b) /
+        catAttempts.length;
+    return ((studiedRatio * 50.0) + (avgAccuracy * 50.0)).clamp(0.0, 100.0);
+  }
+
+  /// Map of every heritage category ID to its mastery percentage (0–100).
+  Map<String, double> get categoryMasteryPercentages {
+    return Map<String, double>.unmodifiable({
+      for (final category in HeritageTopicData.categories)
+        category.id: masteryForCategory(category.id),
+    });
+  }
+
+  /// Compares the two most recent attempts (optionally filtered by [categoryId]
+  /// or [mode]) to surface accuracy and score improvement deltas.
+  AttemptImprovementDelta? latestAttemptDelta({
+    String? categoryId,
+    QuizMode? mode,
+  }) {
+    final filtered = _quizAttempts.where((a) {
+      if (categoryId != null &&
+          categoryId.isNotEmpty &&
+          a.categoryId != categoryId) {
+        return false;
+      }
+      if (mode != null && a.mode != mode) {
+        return false;
+      }
+      return true;
+    }).toList();
+
+    if (filtered.length < 2) return null;
+    filtered.sort((a, b) => a.completedAt.compareTo(b.completedAt));
+
+    final previous = filtered[filtered.length - 2];
+    final latest = filtered[filtered.length - 1];
+    return AttemptImprovementDelta(
+      latestAttempt: latest,
+      previousAttempt: previous,
+      accuracyDeltaPercent: (latest.accuracy - previous.accuracy) * 100.0,
+      scoreDelta: latest.scorePoints - previous.scorePoints,
+    );
+  }
+
+  bool get hasStreakShield => _streak.hasShieldAvailable;
+  int get streakShields => _streak.streakShields;
+  bool get wasStreakShieldUsed => _streak.shieldsUsedCount > 0;
+
+  /// Grants an additional streak shield (up to [maxShields]) to the active learner.
+  Future<void> grantStreakShield({int maxShields = 3}) async {
+    final uid = _activeProfile?.id;
+    if (uid == null) return;
+    final updated = _streak.addShield(maxShields: maxShields);
+    if (updated == _streak) return;
+    await storage.saveStreak(uid, updated);
+    _refreshActiveSnapshot(uid);
+    notifyListeners();
+  }
+
+  /// Records daily study activity, automatically applying streak shield
+  /// protection if exactly one day was missed.
+  Future<LearningStreak?> recordDailyStudyWithShield(DateTime date) async {
+    final uid = _activeProfile?.id;
+    if (uid == null) return null;
+    final updated = await storage.recordStudyActivity(uid, date);
+    _refreshActiveSnapshot(uid);
+    notifyListeners();
+    return updated;
+  }
+
+  /// Returns the combined offline benchmark scholar + local learner leaderboard
+  /// sorted by [sortBy] (`xp`, `accuracy`, or `quizzes`).
+  List<ScoreboardEntry> getLeaderboard({
+    LeaderboardSort sortBy = LeaderboardSort.xp,
+  }) {
+    final entries = <ScoreboardEntry>[...BenchmarkScholarsData.entries];
+
+    for (final profile in _profiles) {
+      final attempts = storage.loadQuizAttempts(profile.id);
+      final xpScore = storage.getXp(profile.id);
+      final profileStreak = storage.loadStreak(profile.id);
+      final avgAccuracyPercent = attempts.isEmpty
+          ? 0.0
+          : (attempts.map((a) => a.accuracy).reduce((a, b) => a + b) /
+                  attempts.length) *
+              100.0;
+
+      entries.add(
+        ScoreboardEntry(
+          id: 'local-${profile.id}',
+          learnerId: profile.id,
+          displayName: profile.displayName,
+          avatarId: profile.avatarId,
+          isGuest: profile.isGuest,
+          score: xpScore,
+          accuracyPercent: double.parse(avgAccuracyPercent.toStringAsFixed(1)),
+          quizzesCompleted: attempts.length,
+          streakDays: profileStreak.currentDays,
+          recordedAt: profile.lastSeenAt,
+        ),
+      );
+    }
+
+    entries.sort((a, b) {
+      switch (sortBy) {
+        case LeaderboardSort.xp:
+          final cmp = b.score.compareTo(a.score);
+          return cmp != 0
+              ? cmp
+              : b.accuracyPercent.compareTo(a.accuracyPercent);
+        case LeaderboardSort.accuracy:
+          final cmp = b.accuracyPercent.compareTo(a.accuracyPercent);
+          return cmp != 0 ? cmp : b.score.compareTo(a.score);
+        case LeaderboardSort.quizzes:
+          final cmp = b.quizzesCompleted.compareTo(a.quizzesCompleted);
+          return cmp != 0 ? cmp : b.score.compareTo(a.score);
+      }
+    });
+
+    return List<ScoreboardEntry>.unmodifiable(entries);
   }
 
   void _refreshActiveSnapshot(String uid) {
