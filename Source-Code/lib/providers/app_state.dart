@@ -39,8 +39,17 @@ class AppState extends ChangeNotifier {
   // Live filtering state
   String _searchQuery = '';
   String? _selectedCategoryId;
+  String? _selectedEra;
   bool _onlyBookmarked = false;
   bool _onlyUnstudied = false;
+  bool _onlyStudied = false;
+
+  static const List<String> eraBuckets = <String>[
+    'BCE Antiquity',
+    '1st–10th Century',
+    '11th–15th Century',
+    '16th Century+',
+  ];
 
   bool get isHydrated => _hydrated;
   ThemeMode get themeMode => _themeMode;
@@ -66,8 +75,10 @@ class AppState extends ChangeNotifier {
 
   String get searchQuery => _searchQuery;
   String? get selectedCategoryId => _selectedCategoryId;
+  String? get selectedEra => _selectedEra;
   bool get onlyBookmarked => _onlyBookmarked;
   bool get onlyUnstudied => _onlyUnstudied;
+  bool get onlyStudied => _onlyStudied;
 
   /// Hydrates preferences, saved profiles, and active learner progress.
   Future<void> hydrate({bool autoGuestFallback = false}) async {
@@ -258,6 +269,13 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setSelectedEra(String? era) {
+    final normalized = (era == null || era.isEmpty) ? null : era;
+    if (_selectedEra == normalized) return;
+    _selectedEra = normalized;
+    notifyListeners();
+  }
+
   void setOnlyBookmarked(bool value) {
     if (_onlyBookmarked == value) return;
     _onlyBookmarked = value;
@@ -267,18 +285,28 @@ class AppState extends ChangeNotifier {
   void setOnlyUnstudied(bool value) {
     if (_onlyUnstudied == value) return;
     _onlyUnstudied = value;
+    if (value) _onlyStudied = false;
+    notifyListeners();
+  }
+
+  void setOnlyStudied(bool value) {
+    if (_onlyStudied == value) return;
+    _onlyStudied = value;
+    if (value) _onlyUnstudied = false;
     notifyListeners();
   }
 
   void clearFilters() {
     _searchQuery = '';
     _selectedCategoryId = null;
+    _selectedEra = null;
     _onlyBookmarked = false;
     _onlyUnstudied = false;
+    _onlyStudied = false;
     notifyListeners();
   }
 
-  /// Returns curated topics matching active category, bookmark, studied,
+  /// Returns curated topics matching active category, era, bookmark, studied,
   /// and live text search filters across both topics and nested [LearningFact]s.
   List<HeritageTopic> get filteredTopics {
     final q = _searchQuery.trim().toLowerCase();
@@ -287,15 +315,42 @@ class AppState extends ChangeNotifier {
           topic.categoryId != _selectedCategoryId) {
         return false;
       }
+      if (_selectedEra != null && !_matchesEraFilter(topic.era, _selectedEra!)) {
+        return false;
+      }
       if (_onlyBookmarked && !_bookmarks.contains(topic.id)) {
         return false;
       }
       if (_onlyUnstudied && _studiedTopicIds.contains(topic.id)) {
         return false;
       }
+      if (_onlyStudied && !_studiedTopicIds.contains(topic.id)) {
+        return false;
+      }
       if (q.isEmpty) return true;
       return _topicMatchesQuery(topic, q);
     }).toList(growable: false);
+  }
+
+  bool _matchesEraFilter(String topicEra, String filter) {
+    final lower = topicEra.toLowerCase();
+    switch (filter) {
+      case 'BCE Antiquity':
+        return lower.contains('bce') || lower.contains('antiquity');
+      case '1st–10th Century':
+        return RegExp(r'\b(100|196|250|300|400|500|532|600|618|780|786|8th|9th|10th|[1-9]00\s*ce)\b')
+                .hasMatch(lower) ||
+            lower.contains('classic maya') ||
+            lower.contains('pre-columbian');
+      case '11th–15th Century':
+        return RegExp(r'\b(1050|1100|1113|1140|1159|1180|1235|1300|1400|1420|15th|12th|13th|14th)\b')
+                .hasMatch(lower);
+      case '16th Century+':
+        return RegExp(r'\b(1500|1600|1724|16th|17th|18th|19th|present|modern)\b')
+                .hasMatch(lower);
+      default:
+        return lower.contains(filter.toLowerCase());
+    }
   }
 
   /// Returns all [LearningFact] items matching the current query and category.
@@ -373,6 +428,25 @@ class AppState extends ChangeNotifier {
     if (!alreadyStudied) {
       await storage.addXp(uid, 10);
     }
+    await storage.recordStudyActivity(uid, at ?? DateTime.now());
+    _refreshActiveSnapshot(uid);
+    notifyListeners();
+  }
+
+  /// Awards completion bonus XP (default +15 XP) after finishing a flashcard deck.
+  Future<void> awardFlashcardsBonusXp({
+    int bonusXp = 15,
+    Iterable<String> studiedTopicIds = const <String>[],
+    DateTime? at,
+  }) async {
+    final uid = _activeProfile?.id;
+    if (uid == null) return;
+    for (final topicId in studiedTopicIds) {
+      if (topicId.isNotEmpty) {
+        await storage.markTopicStudied(uid, topicId);
+      }
+    }
+    await storage.addXp(uid, bonusXp);
     await storage.recordStudyActivity(uid, at ?? DateTime.now());
     _refreshActiveSnapshot(uid);
     notifyListeners();
