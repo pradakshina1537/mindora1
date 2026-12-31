@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/heritage_topic_data.dart';
 import '../models/quiz_models.dart';
 import '../providers/app_state.dart';
-import 'quiz_session_screen.dart';
+import 'quiz_runner_screen.dart';
 
 /// Quiz configuration screen supporting category/mixed selection,
 /// practice/timed/mistake-review modes, difficulty tiers, resizable question
@@ -60,14 +60,14 @@ class _QuizSetupScreenState extends State<QuizSetupScreen> {
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => QuizSessionScreen(
+        builder: (_) => QuizRunnerScreen(
           appState: widget.appState,
           questions: pool,
           mode: _selectedMode,
           difficulty: _selectedDifficulty ?? QuizDifficulty.medium,
           categoryId: _selectedCategoryId == 'all' ? '' : _selectedCategoryId,
           title: '$categoryTitle • ${_selectedMode.label}',
-          timeLimitSeconds: _selectedMode == QuizMode.timed
+          perQuestionSeconds: _selectedMode == QuizMode.timed
               ? widget.appState.timerSeconds
               : null,
         ),

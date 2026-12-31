@@ -6,7 +6,7 @@ import '../providers/app_state.dart';
 import '../theme/mindora_theme.dart';
 import '../widgets/fieldbook_badges.dart';
 import 'flashcards_screen.dart';
-import 'quiz_session_screen.dart';
+import 'quiz_runner_screen.dart';
 
 /// Archival detail screen for a [HeritageTopic] featuring [FactExampleTile] cards,
 /// top bookmark toggle, collapsible personal study notes, and a pinned action bar.
@@ -78,7 +78,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => QuizSessionScreen(
+        builder: (_) => QuizRunnerScreen(
           appState: widget.appState,
           questions: questions,
           mode: QuizMode.practice,
