@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f98fa17] - 2026-12-31 12:27:54 IST
+
+- **Progression**: `d7451b7` --> `4590336` --> `f98fa17`
+- **Old Commit Hash**: `d7451b7` (changelog commit: `4590336`)
+- **New Commit Hash**: `f98fa17`
+- **Timestamp (IST)**: `2026-12-31 12:27:54 IST`
+- **Commit Message**: `feat(state): add era filters, studied toggle, and +15 flashcard XP bonus`
+
+### Progression Summary
+Extended AppState with era filter buckets, onlyStudied filtering, and _matchesEraFilter matching.
+Added awardFlashcardsBonusXp (+15 XP) recording studied topics and daily activity.
+Verified static analysis passes with zero issues.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [d7451b7] - 2026-12-31 12:22:40 IST
 
 - **Progression**: `91e5902` --> `c4b8bdb` --> `d7451b7`
