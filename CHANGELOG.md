@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [561a4f1] - 2026-12-31 11:51:46 IST
+
+- **Progression**: `ba7be8a` --> `b695610` --> `561a4f1`
+- **Old Commit Hash**: `ba7be8a` (changelog commit: `b695610`)
+- **New Commit Hash**: `561a4f1`
+- **Timestamp (IST)**: `2026-12-31 11:51:46 IST`
+- **Commit Message**: `feat(models): add QuizQuestion, QuizAttempt, and MistakenQuestionRecord models`
+
+### Progression Summary
+Created QuizQuestion supporting easy/medium/hard difficulties and multipleChoice/trueFalse types.
+Created QuizAttempt and MistakenQuestionRecord supporting practice, timed, and mistakeReview modes with per-question tracking.
+Added full JSON serialization and exported via quiz_models.dart.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [ba7be8a] - 2026-12-31 11:42:02 IST
 
 - **Progression**: `759056a` --> `07325b3` --> `ba7be8a`
