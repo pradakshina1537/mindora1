@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../data/heritage_topic_data.dart';
 import '../models/profile_models.dart';
 import '../providers/app_state.dart';
 import '../theme/mindora_theme.dart';
 import '../widgets/mindora_logo.dart';
 import 'explore_screen.dart';
+import 'progress_screen.dart';
 import 'quiz_setup_screen.dart';
-import 'saved_tab.dart';
+import 'saved_settings_screen.dart';
+import 'scoreboard_screen.dart';
 
 /// Main 5-destination Material 3 application shell preserving tab state via [IndexedStack].
 class HomeShell extends StatefulWidget {
@@ -26,7 +27,6 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   late int _selectedIndex;
-  LeaderboardSort _leaderboardSort = LeaderboardSort.xp;
 
   @override
   void initState() {
@@ -114,13 +114,9 @@ class _HomeShellState extends State<HomeShell> {
         children: [
           ExploreScreen(appState: appState),
           QuizSetupScreen(appState: appState),
-          _ScoresLeaderboardTab(
-            appState: appState,
-            sortBy: _leaderboardSort,
-            onSortChanged: (sort) => setState(() => _leaderboardSort = sort),
-          ),
-          _ProgressOverviewTab(appState: appState),
-          SavedTab(appState: appState),
+          ScoreboardScreen(appState: appState),
+          ProgressScreen(appState: appState),
+          SavedSettingsScreen(appState: appState),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -257,6 +253,18 @@ class _HomeShellState extends State<HomeShell> {
                   ),
                 ],
               ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: TextButton.icon(
+                  onPressed: () async {
+                    await appState.signOut();
+                    if (sheetContext.mounted) Navigator.pop(sheetContext);
+                  },
+                  icon: const Icon(Icons.logout),
+                  label: const Text('Sign Out'),
+                ),
+              ),
             ],
           ),
         ),
@@ -318,146 +326,6 @@ class _HeaderPill extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _ScoresLeaderboardTab extends StatelessWidget {
-  const _ScoresLeaderboardTab({
-    required this.appState,
-    required this.sortBy,
-    required this.onSortChanged,
-  });
-
-  final AppState appState;
-  final LeaderboardSort sortBy;
-  final ValueChanged<LeaderboardSort> onSortChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final entries = appState.getLeaderboard(sortBy: sortBy);
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 880),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Scholar Leaderboard',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final option in LeaderboardSort.values)
-                      ChoiceChip(
-                        label: Text(option.label),
-                        selected: sortBy == option,
-                        onSelected: (_) => onSortChanged(option),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                for (var i = 0; i < entries.length; i++)
-                  Card(
-                    child: ListTile(
-                      leading: CircleAvatar(child: Text('#${i + 1}')),
-                      title: Text(entries[i].displayName),
-                      subtitle: Text(
-                        '${entries[i].accuracyPercent.toStringAsFixed(1)}% accuracy • ${entries[i].quizzesCompleted} quizzes',
-                      ),
-                      trailing: Text(
-                        '${entries[i].score} XP',
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ProgressOverviewTab extends StatelessWidget {
-  const _ProgressOverviewTab({required this.appState});
-
-  final AppState appState;
-
-  @override
-  Widget build(BuildContext context) {
-    final mastery = appState.categoryMasteryPercentages;
-    final delta = appState.latestAttemptDelta();
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 880),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Archival Progress (${appState.xp} XP)',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                ),
-                if (delta != null) ...[
-                  const SizedBox(height: 6),
-                  Text(
-                    'Latest accuracy delta: ${delta.accuracyDeltaPercent >= 0 ? '+' : ''}${delta.accuracyDeltaPercent.toStringAsFixed(1)}%',
-                  ),
-                ],
-                const SizedBox(height: 12),
-                for (final category in HeritageTopicData.categories) ...[
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  category.title,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleSmall
-                                      ?.copyWith(fontWeight: FontWeight.w700),
-                                ),
-                              ),
-                              Text(
-                                '${(mastery[category.id] ?? 0).toStringAsFixed(0)}%',
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          LinearProgressIndicator(
-                            value: (mastery[category.id] ?? 0) / 100.0,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
