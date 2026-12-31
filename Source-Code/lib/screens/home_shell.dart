@@ -5,7 +5,8 @@ import '../models/profile_models.dart';
 import '../providers/app_state.dart';
 import '../theme/mindora_theme.dart';
 import '../widgets/mindora_logo.dart';
-import 'explore_tab.dart';
+import 'explore_screen.dart';
+import 'quiz_setup_screen.dart';
 import 'saved_tab.dart';
 
 /// Main 5-destination Material 3 application shell preserving tab state via [IndexedStack].
@@ -111,8 +112,8 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _selectedIndex,
         children: [
-          ExploreTab(appState: appState),
-          _QuizHubOverviewTab(appState: appState),
+          ExploreScreen(appState: appState),
+          QuizSetupScreen(appState: appState),
           _ScoresLeaderboardTab(
             appState: appState,
             sortBy: _leaderboardSort,
@@ -317,48 +318,6 @@ class _HeaderPill extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _QuizHubOverviewTab extends StatelessWidget {
-  const _QuizHubOverviewTab({required this.appState});
-
-  final AppState appState;
-
-  @override
-  Widget build(BuildContext context) {
-    final totalQuestions = appState.quizEngine.filterQuestions().length;
-    final mistakes = appState.unresolvedMistakeIds.length;
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 880),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Heritage Quiz Studio',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '$totalQuestions offline questions ready across Practice, Timed (${appState.timerSeconds}s), and Mistake Review ($mistakes pending).',
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

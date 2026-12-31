@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../providers/app_state.dart';
 import '../widgets/topic_card.dart';
-import 'explore_tab.dart';
+import 'flashcards_screen.dart';
+import 'topic_detail_screen.dart';
 
 /// Displays bookmarked heritage topics for rapid archival review.
 class SavedTab extends StatelessWidget {
@@ -70,10 +71,23 @@ class SavedTab extends StatelessWidget {
                       isBookmarked: true,
                       isStudied: appState.isStudied(topic.id),
                       onToggleBookmark: () => appState.toggleBookmark(topic.id),
-                      onRead: () =>
-                          showTopicReaderSheet(context, appState, topic),
-                      onFlashcards: () =>
-                          showTopicFlashcardsSheet(context, appState, topic),
+                      onRead: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => TopicDetailScreen(
+                            appState: appState,
+                            topic: topic,
+                          ),
+                        ),
+                      ),
+                      onFlashcards: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => FlashcardsScreen(
+                            appState: appState,
+                            topics: [topic],
+                            deckTitle: '${topic.title} Deck',
+                          ),
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 10),
                   ],
