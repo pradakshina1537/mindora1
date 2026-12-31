@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/benchmark_scholars_data.dart';
+import '../data/heritage_badges_data.dart';
 import '../data/heritage_topic_data.dart';
 
 export '../data/benchmark_scholars_data.dart';
@@ -664,6 +665,78 @@ class AppState extends ChangeNotifier {
     });
 
     return List<ScoreboardEntry>.unmodifiable(entries);
+  }
+
+  /// Evaluated heritage badges (unlocked & locked) for the active learner.
+  List<HeritageBadge> get badges => HeritageBadgesData.evaluate(
+        totalXp: _xp,
+        studiedCount: _studiedTopicIds.length,
+        attempts: _quizAttempts,
+        streak: _streak,
+      );
+
+  String get scholarRankTitle {
+    if (_xp >= 1000) return 'Laurel Polymath';
+    if (_xp >= 600) return 'Senior Curator';
+    if (_xp >= 300) return 'Field Archivist';
+    if (_xp >= 120) return 'Scroll Scholar';
+    return 'Apprentice Explorer';
+  }
+
+  int get nextRankXp {
+    if (_xp >= 1000) return 1500;
+    if (_xp >= 600) return 1000;
+    if (_xp >= 300) return 600;
+    if (_xp >= 120) return 300;
+    return 120;
+  }
+
+  double get rankProgress {
+    final prevFloor = _xp >= 1000
+        ? 1000
+        : (_xp >= 600 ? 600 : (_xp >= 300 ? 300 : (_xp >= 120 ? 120 : 0)));
+    final span = nextRankXp - prevFloor;
+    if (span <= 0) return 1.0;
+    return ((_xp - prevFloor) / span).clamp(0.0, 1.0);
+  }
+
+  double get overallAccuracyPercent {
+    if (_quizAttempts.isEmpty) return 0.0;
+    final avg = _quizAttempts.map((a) => a.accuracy).reduce((a, b) => a + b) /
+        _quizAttempts.length;
+    return avg * 100.0;
+  }
+
+  int get personalBestScore {
+    if (_quizAttempts.isEmpty) return 0;
+    var best = 0;
+    for (final a in _quizAttempts) {
+      if (a.scorePoints > best) best = a.scorePoints;
+    }
+    return best;
+  }
+
+  Future<void> resetActiveProgress() async {
+    final uid = _activeProfile?.id;
+    if (uid == null) return;
+    await storage.resetUserProgress(uid);
+    _refreshActiveSnapshot(uid);
+    notifyListeners();
+  }
+
+  String buildStudySummaryExport() {
+    final name = _activeProfile?.displayName ?? 'Guest Explorer';
+    final unlocked = badges.where((b) => b.isUnlocked).length;
+    return [
+      'MINDORA ARCHIVAL STUDY SUMMARY',
+      'Scholar: $name ($scholarRankTitle)',
+      'Total XP: $_xp XP',
+      'Streak: ${_streak.currentDays} days (Best: ${_streak.longestDays} days, Shields: ${_streak.streakShields})',
+      'Topics Studied: ${_studiedTopicIds.length} / ${HeritageTopicData.topics.length}',
+      'Bookmarked Topics: ${_bookmarks.length}',
+      'Quizzes Completed: ${_quizAttempts.length} (Avg Accuracy: ${overallAccuracyPercent.toStringAsFixed(1)}%)',
+      'Badges Unlocked: $unlocked / ${badges.length}',
+    ].join('\n');
   }
 
   void _refreshActiveSnapshot(String uid) {

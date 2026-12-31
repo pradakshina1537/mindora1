@@ -309,6 +309,22 @@ class ProgressStorageService {
     await recordStudyActivity(learnerId, result.attempt.completedAt);
   }
 
+  /// Resets all study & quiz progress for [learnerId] while keeping the profile.
+  Future<void> resetUserProgress(String learnerId) async {
+    await _prefs.remove(_userKey('mindora_bookmarks', learnerId));
+    await _prefs.remove(_userKey('mindora_studied_topics', learnerId));
+    await _prefs.remove(_userKey('mindora_topic_notes', learnerId));
+    await _prefs.remove(_userKey('mindora_quiz_attempts', learnerId));
+    await _prefs.remove(_userKey('mindora_mistakes', learnerId));
+    await _prefs.setInt(_userKey('mindora_xp', learnerId), 0);
+    await saveStreak(learnerId, const LearningStreak(streakShields: 1));
+    await _syncProfileStats(
+      learnerId,
+      totalXp: 0,
+      streak: const LearningStreak(streakShields: 1),
+    );
+  }
+
   Future<void> _syncProfileStats(
     String learnerId, {
     int? totalXp,

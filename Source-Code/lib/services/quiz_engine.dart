@@ -3,17 +3,38 @@ import 'dart:math';
 import '../data/quiz_questions_data.dart';
 import '../models/quiz_models.dart';
 
+/// Itemized XP reward breakdown for a completed quiz session.
+class QuizXpBreakdown {
+  const QuizXpBreakdown({
+    required this.baseScoreXp,
+    required this.accuracyBonusXp,
+    required this.streakBonusXp,
+    required this.modeBonusXp,
+    required this.difficultyBonusXp,
+    required this.totalXp,
+  });
+
+  final int baseScoreXp;
+  final int accuracyBonusXp;
+  final int streakBonusXp;
+  final int modeBonusXp;
+  final int difficultyBonusXp;
+  final int totalXp;
+}
+
 /// Aggregated outcome returned after grading a completed quiz session.
 class QuizSessionResult {
   const QuizSessionResult({
     required this.attempt,
     required this.xpEarned,
+    required this.xpBreakdown,
     required this.maxAnswerStreak,
     required this.resolvedQuestionIds,
   });
 
   final QuizAttempt attempt;
   final int xpEarned;
+  final QuizXpBreakdown xpBreakdown;
   final int maxAnswerStreak;
   final List<String> resolvedQuestionIds;
 }
@@ -103,8 +124,8 @@ class QuizEngine {
     return (base * modeFactor).round() + streakBonus;
   }
 
-  /// Calculates total XP earned for a finished quiz session.
-  int calculateXpReward({
+  /// Computes an itemized XP breakdown for a finished quiz session.
+  QuizXpBreakdown calculateXpBreakdown({
     required int scorePoints,
     required int correctAnswers,
     required int totalQuestions,
@@ -113,10 +134,19 @@ class QuizEngine {
     required QuizDifficulty difficulty,
   }) {
     if (totalQuestions <= 0 || correctAnswers <= 0) {
-      return totalQuestions > 0 ? 5 : 0; // Small effort XP for completing a quiz
+      final effort = totalQuestions > 0 ? 5 : 0;
+      return QuizXpBreakdown(
+        baseScoreXp: effort,
+        accuracyBonusXp: 0,
+        streakBonusXp: 0,
+        modeBonusXp: 0,
+        difficultyBonusXp: 0,
+        totalXp: effort,
+      );
     }
 
     final accuracy = correctAnswers / totalQuestions;
+    final baseXp = (scorePoints * 0.5).round();
     final accuracyBonus = accuracy == 1.0
         ? 25
         : (accuracy >= 0.8 ? 12 : (accuracy >= 0.6 ? 5 : 0));
@@ -131,15 +161,38 @@ class QuizEngine {
       QuizDifficulty.medium => 5,
       QuizDifficulty.hard => 12,
     };
-
-    return max(
+    final total = max(
       5,
-      (scorePoints * 0.5).round() +
-          accuracyBonus +
-          streakBonus +
-          modeBonus +
-          difficultyBonus,
+      baseXp + accuracyBonus + streakBonus + modeBonus + difficultyBonus,
     );
+
+    return QuizXpBreakdown(
+      baseScoreXp: baseXp,
+      accuracyBonusXp: accuracyBonus,
+      streakBonusXp: streakBonus,
+      modeBonusXp: modeBonus,
+      difficultyBonusXp: difficultyBonus,
+      totalXp: total,
+    );
+  }
+
+  /// Calculates total XP earned for a finished quiz session.
+  int calculateXpReward({
+    required int scorePoints,
+    required int correctAnswers,
+    required int totalQuestions,
+    required int maxAnswerStreak,
+    required QuizMode mode,
+    required QuizDifficulty difficulty,
+  }) {
+    return calculateXpBreakdown(
+      scorePoints: scorePoints,
+      correctAnswers: correctAnswers,
+      totalQuestions: totalQuestions,
+      maxAnswerStreak: maxAnswerStreak,
+      mode: mode,
+      difficulty: difficulty,
+    ).totalXp;
   }
 
   /// Formats a duration in seconds as `MM:SS` (or `HH:MM:SS` when >= 1 hour).
@@ -200,7 +253,7 @@ class QuizEngine {
       }
     }
 
-    final xp = calculateXpReward(
+    final breakdown = calculateXpBreakdown(
       scorePoints: scorePoints,
       correctAnswers: correctCount,
       totalQuestions: questions.length,
@@ -208,6 +261,7 @@ class QuizEngine {
       mode: mode,
       difficulty: difficulty,
     );
+    final xp = breakdown.totalXp;
 
     final attempt = QuizAttempt(
       id: attemptId,
@@ -229,6 +283,7 @@ class QuizEngine {
     return QuizSessionResult(
       attempt: attempt,
       xpEarned: xp,
+      xpBreakdown: breakdown,
       maxAnswerStreak: maxStreak,
       resolvedQuestionIds: List<String>.unmodifiable(resolvedIds),
     );
