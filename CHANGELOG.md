@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7760ea3] - 2026-12-31 11:35:14 IST
+
+- **Progression**: `77537d1` --> `234dd0e` --> `7760ea3`
+- **Old Commit Hash**: `77537d1` (changelog commit: `234dd0e`)
+- **New Commit Hash**: `7760ea3`
+- **Timestamp (IST)**: `2026-12-31 11:35:14 IST`
+- **Commit Message**: `test(ui): integrate MindoraLogo lockups and add theme and logo tests`
+
+### Progression Summary
+Integrated MindoraLogo compactHeader and loginHero lockups with HeritageFeedbackColors badges in MindoraHomeShell.
+Added mindora_theme_test.dart and mindora_logo_test.dart covering parchment/charcoal palettes, copyWith/lerp, and light/dark lockups.
+Verified flutter analyze (0 issues) and flutter test (7/7 passed), then pushed to origin/main.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [77537d1] - 2026-12-31 11:32:40 IST
 
 - **Progression**: `13686c4` --> `0e8af63` --> `77537d1`
