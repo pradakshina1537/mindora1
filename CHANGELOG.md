@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c479d80] - 2026-12-31 12:03:32 IST
+
+- **Progression**: `35b995e` --> `8dc732b` --> `c479d80`
+- **Old Commit Hash**: `35b995e` (changelog commit: `8dc732b`)
+- **New Commit Hash**: `c479d80`
+- **Timestamp (IST)**: `2026-12-31 12:03:32 IST`
+- **Commit Message**: `feat(data): populate quiz_questions_data with 84 offline heritage questions`
+
+### Progression Summary
+Populated quiz_questions_data.dart with 84 offline multiple-choice and true/false heritage questions across all 7 categories and 3 difficulties.
+Paired every question with an educational explanation and historical context.
+Added category and difficulty filter helpers.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [35b995e] - 2026-12-31 12:01:27 IST
 
 - **Progression**: `ba21231` --> `0a4c05c` --> `35b995e`
