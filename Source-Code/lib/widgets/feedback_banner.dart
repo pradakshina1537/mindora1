@@ -110,19 +110,23 @@ class FeedbackBanner extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: colors.outlineVariant),
                     ),
-                    child: RichText(
-                      text: TextSpan(
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: colors.onSurface,
-                        ),
-                        children: [
-                          const TextSpan(
-                            text: 'Correct Answer: ',
-                            style: TextStyle(fontWeight: FontWeight.w700),
+                    child: Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          'Correct Answer: ',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: colors.onSurface,
+                            fontWeight: FontWeight.w700,
                           ),
-                          TextSpan(text: correctAnswer!),
-                        ],
-                      ),
+                        ),
+                        Text(
+                          correctAnswer!,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: colors.onSurface,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 10),

@@ -62,14 +62,17 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   Widget build(BuildContext context) {
     final appState = widget.appState;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final feedback = HeritageFeedbackColors.of(context);
-    final spotlight = appState.spotlightTopic();
-    final topics = appState.filteredTopics;
-    final matchingFactCount = appState.filteredFacts.length;
+    return ListenableBuilder(
+      listenable: appState,
+      builder: (context, _) {
+        final theme = Theme.of(context);
+        final colors = theme.colorScheme;
+        final feedback = HeritageFeedbackColors.of(context);
+        final spotlight = appState.spotlightTopic();
+        final topics = appState.filteredTopics;
+        final matchingFactCount = appState.filteredFacts.length;
 
-    return ListView(
+        return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
         Center(
@@ -294,6 +297,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         ),
       ],
+    );
+      },
     );
   }
 }
