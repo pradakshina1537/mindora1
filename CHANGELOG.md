@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9a47547] - 2026-12-31 12:14:31 IST
+
+- **Progression**: `bb28a68` --> `65c7584` --> `9a47547`
+- **Old Commit Hash**: `bb28a68` (changelog commit: `65c7584`)
+- **New Commit Hash**: `9a47547`
+- **Timestamp (IST)**: `2026-12-31 12:14:31 IST`
+- **Commit Message**: `feat(state): implement AppState ChangeNotifier for hydration, auth, and live filtering`
+
+### Progression Summary
+Implemented AppState ChangeNotifier hydrating profiles, theme mode, timer seconds, bookmarks, studied topics, notes, quiz attempts, mistakes, XP, and streaks.
+Added PIN-protected sign-in, profile creation, and guest mode sign-in.
+Added live topic and nested LearningFact search/category filtering.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [bb28a68] - 2026-12-31 12:07:23 IST
 
 - **Progression**: `04ca733` --> `e441971` --> `bb28a68`
