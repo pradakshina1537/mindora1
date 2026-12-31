@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ba7be8a] - 2026-12-31 11:42:02 IST
+
+- **Progression**: `759056a` --> `07325b3` --> `ba7be8a`
+- **Old Commit Hash**: `759056a` (changelog commit: `07325b3`)
+- **New Commit Hash**: `ba7be8a`
+- **Timestamp (IST)**: `2026-12-31 11:42:02 IST`
+- **Commit Message**: `test(models): add JSON serialization unit tests for heritage models`
+
+### Progression Summary
+Added heritage_models_test.dart verifying JSON round-trips for LearningFact, HeritageTopic, and HeritageCategory.
+Verified safe fallback behavior when optional JSON keys are omitted.
+Confirmed flutter analyze and unit tests pass cleanly.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [759056a] - 2026-12-31 11:37:35 IST
 
 - **Progression**: `7760ea3` --> `57ca154` --> `759056a`
