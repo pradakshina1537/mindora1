@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [966cb32] - 2026-12-31 12:53:20 IST
+
+- **Progression**: `e7f68a6` --> `cfa1561` --> `966cb32`
+- **Old Commit Hash**: `e7f68a6` (changelog commit: `cfa1561`)
+- **New Commit Hash**: `966cb32`
+- **Timestamp (IST)**: `2026-12-31 12:53:20 IST`
+- **Commit Message**: `chore(cleanup): remove obsolete explore_tab.dart from git index`
+
+### Progression Summary
+Removed obsolete explore_tab.dart from version control after ExploreScreen superseded it.
+Restored line-ending consistency across model files and pushed final clean state to origin/main.
+
+### Keylogger Report
+Keylogger log files are present in setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository workflow rules.
+
+---
+
 ## [e7f68a6] - 2026-12-31 12:51:56 IST
 
 - **Progression**: `c79bf45` --> `e796593` --> `e7f68a6`
