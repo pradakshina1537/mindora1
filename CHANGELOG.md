@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c083e25] - 2026-12-31 12:31:39 IST
+
+- **Progression**: `3f6e666` --> `187249d` --> `c083e25`
+- **Old Commit Hash**: `3f6e666` (changelog commit: `187249d`)
+- **New Commit Hash**: `c083e25`
+- **Timestamp (IST)**: `2026-12-31 12:31:39 IST`
+- **Commit Message**: `feat(ui): build TopicDetailScreen with FactExampleTiles, notes, and pinned bar`
+
+### Progression Summary
+Implemented TopicDetailScreen with FactExampleTile cards showing facts, real-world examples, and historical context.
+Added top bookmark toggle, collapsible personal study notes persisted per topic, and a pinned Studied/Flashcards/Topic Quiz bottom bar.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [3f6e666] - 2026-12-31 12:29:09 IST
 
 - **Progression**: `b9ff315` --> `132f643` --> `3f6e666`
