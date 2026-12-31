@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [91e5902] - 2026-12-31 12:22:39 IST
+
+- **Progression**: `d9988b5` --> `30bd308` --> `91e5902`
+- **Old Commit Hash**: `d9988b5` (changelog commit: `30bd308`)
+- **New Commit Hash**: `91e5902`
+- **Timestamp (IST)**: `2026-12-31 12:22:39 IST`
+- **Commit Message**: `feat(ui): build 5-tab HomeShell with IndexedStack and header pills`
+
+### Progression Summary
+Built HomeShell with a 5-destination Material 3 NavigationBar (Explore, Quiz, Scores, Progress, Saved) preserving tab state via IndexedStack.
+Added header streak, theme, and profile pills with profile/PIN/guest switcher sheet.
+Built ExploreTab and SavedTab wired to AppState, DailySpotlightCard, TopicCard, and reader/flashcard dialogs.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [d9988b5] - 2026-12-31 12:21:00 IST
 
 - **Progression**: `e8ceb3e` --> `2fe42b0` --> `d9988b5`
