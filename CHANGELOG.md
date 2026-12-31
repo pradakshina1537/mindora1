@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e18a46d] - 2026-12-31 12:41:50 IST
+
+- **Progression**: `26ca391` --> `cf0f39d` --> `e18a46d`
+- **Old Commit Hash**: `26ca391` (changelog commit: `cf0f39d`)
+- **New Commit Hash**: `e18a46d`
+- **Timestamp (IST)**: `2026-12-31 12:41:50 IST`
+- **Commit Message**: `feat(ui): build LoginScreen and wire reactive MindoraApp routing`
+
+### Progression Summary
+Implemented LoginScreen with MindoraLogo.loginHero, 10-avatar selector, optional 4-digit PIN protection, saved profile unlock dialog, and guest mode.
+Wired MindoraApp and main.dart to hydrate AppState, apply ThemeMode, and switch reactively between LoginScreen and HomeShell.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [26ca391] - 2026-12-31 12:38:15 IST
 
 - **Progression**: `4457425` --> `26708f0` --> `26ca391`
