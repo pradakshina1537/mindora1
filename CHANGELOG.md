@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [77537d1] - 2026-12-31 11:32:40 IST
+
+- **Progression**: `13686c4` --> `0e8af63` --> `77537d1`
+- **Old Commit Hash**: `13686c4` (changelog commit: `0e8af63`)
+- **New Commit Hash**: `77537d1`
+- **Timestamp (IST)**: `2026-12-31 11:32:40 IST`
+- **Commit Message**: `feat(ui): add MindoraLogo compact header and vertical login hero lockups`
+
+### Progression Summary
+Implemented MindoraLogo widget supporting crest, compactHeader, and loginHero variants.
+Built compact horizontal AppBar lockup and centered vertical login hero lockup with antique-gold ornament divider.
+Verified light/dark theme adaptation and static analysis pass with zero issues.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [13686c4] - 2026-12-31 11:31:51 IST
 
 - **Progression**: `5f7431e` --> `e15800b` --> `13686c4`
