@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c79bf45] - 2026-12-31 12:51:29 IST
+
+- **Progression**: `f84048b` --> `30361d8` --> `c79bf45`
+- **Old Commit Hash**: `f84048b` (changelog commit: `30361d8`)
+- **New Commit Hash**: `c79bf45`
+- **Timestamp (IST)**: `2026-12-31 12:51:29 IST`
+- **Commit Message**: `docs(readme): document Mindora app id 245, flow, end users, and release artifacts`
+
+### Progression Summary
+Updated README.md for Mindora (App ID 245) detailing description, target end users, technical flow, key features, and project structure.
+Documented flutter analyze, 46/46 flutter test pass, release APK/AAB outputs, and web release build.
+
+### Keylogger Report
+Keylogger log files are present in setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository workflow rules.
+
+---
+
 ## [f84048b] - 2026-12-31 12:41:51 IST
 
 - **Progression**: `e18a46d` --> `632f181` --> `f84048b`
