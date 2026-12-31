@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9df7774] - 2026-12-31 11:00:02 IST
+
+- **Progression**: `9a00650` --> `64f2227` --> `9df7774`
+- **Old Commit Hash**: `9a00650` (changelog commit: `64f2227`)
+- **New Commit Hash**: `9df7774`
+- **Timestamp (IST)**: `2026-12-31 11:00:02 IST`
+- **Commit Message**: `chore(config): configure shared_preferences, flutter_lints, and mindora shell`
+
+### Progression Summary
+Added shared_preferences (^2.5.6) and tightened flutter_lints rules in analysis_options.yaml.
+Implemented PreferencesService for theme mode and onboarding persistence.
+Created AppTheme, MindoraApp shell, and widget test verifying persistence.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__10-36-43.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [9a00650] - 2026-12-31 10:56:38 IST
 
 - **Progression**: `a95a8d8` --> `9a00650`
