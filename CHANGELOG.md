@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [347eedd] - 2026-12-31 12:31:40 IST
+
+- **Progression**: `2d0e697` --> `44bc525` --> `347eedd`
+- **Old Commit Hash**: `2d0e697` (changelog commit: `44bc525`)
+- **New Commit Hash**: `347eedd`
+- **Timestamp (IST)**: `2026-12-31 12:31:40 IST`
+- **Commit Message**: `feat(ui): build ExploreScreen and wire Prompt 16-20 screens into HomeShell`
+
+### Progression Summary
+Built ExploreScreen with live topic/fact/era search, category and era filter chips, Saved/Studied pills, DailySpotlightCard, and Flashcards Deck Launcher.
+Removed obsolete explore_tab.dart and wired ExploreScreen, TopicDetailScreen, FlashcardsScreen, and QuizSetupScreen into HomeShell and SavedTab.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [2d0e697] - 2026-12-31 12:31:40 IST
 
 - **Progression**: `c083e25` --> `6e548e9` --> `2d0e697`
