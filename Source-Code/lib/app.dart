@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'services/preferences_service.dart';
-import 'theme/app_theme.dart';
+import 'theme/mindora_theme.dart';
 
 /// Root widget for the Mindora application.
 class MindoraApp extends StatefulWidget {
@@ -45,8 +45,8 @@ class _MindoraAppState extends State<MindoraApp> {
     return MaterialApp(
       title: 'Mindora',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
+      theme: MindoraTheme.light,
+      darkTheme: MindoraTheme.dark,
       themeMode: _themeMode,
       home: MindoraHomeShell(
         themeMode: _themeMode,
