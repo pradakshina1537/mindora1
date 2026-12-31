@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [462396a] - 2026-12-31 12:36:38 IST
+
+- **Progression**: `fd61eeb` --> `a682113` --> `462396a`
+- **Old Commit Hash**: `fd61eeb` (changelog commit: `a682113`)
+- **New Commit Hash**: `462396a`
+- **Timestamp (IST)**: `2026-12-31 12:36:38 IST`
+- **Commit Message**: `feat(state): add itemized XP breakdown, heritage badges, rank, and progress reset`
+
+### Progression Summary
+Added QuizXpBreakdown to QuizEngine for itemized score, accuracy, streak, mode, and difficulty XP reporting.
+Created HeritageBadgesData catalog and added scholar rank, overall accuracy, personal best, study summary export, and progress reset to AppState and ProgressStorageService.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [fd61eeb] - 2026-12-31 12:34:11 IST
 
 - **Progression**: `919e777` --> `43804aa` --> `fd61eeb`
