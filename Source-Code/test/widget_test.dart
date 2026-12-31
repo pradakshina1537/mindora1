@@ -1,35 +1,24 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mindora/app.dart';
-import 'package:mindora/services/preferences_service.dart';
+import 'package:mindora/providers/app_state.dart';
+import 'package:mindora/services/progress_storage_service.dart';
 import 'package:mindora/widgets/mindora_logo.dart';
 
 void main() {
-  testWidgets('MindoraApp renders MindoraLogo lockups and persists theme mode', (
+  testWidgets('MindoraApp hydrates AppState and renders HomeShell', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
-    final prefsService = await PreferencesService.init();
+    final storage = await ProgressStorageService.init();
+    final appState = AppState(storage: storage);
+    await appState.hydrate(autoGuestFallback: true);
 
-    await tester.pumpWidget(MindoraApp(preferencesService: prefsService));
+    await tester.pumpWidget(MindoraApp(appState: appState));
 
-    expect(find.byType(MindoraLogo), findsNWidgets(2));
-    expect(find.byType(HeritageArchCrest), findsNWidgets(2));
-    expect(find.text('Welcome to Mindora'), findsOneWidget);
-    expect(prefsService.themeModeName, 'system');
-
-    await tester.tap(find.byIcon(Icons.brightness_auto_outlined));
-    await tester.pump();
-
-    expect(prefsService.themeModeName, 'light');
-    expect(find.byIcon(Icons.light_mode_outlined), findsOneWidget);
-
-    await tester.tap(find.byIcon(Icons.light_mode_outlined));
-    await tester.pump();
-
-    expect(prefsService.themeModeName, 'dark');
-    expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
+    expect(find.byType(MindoraLogo), findsOneWidget);
+    expect(find.text('Explore'), findsOneWidget);
+    expect(find.text('Guest Explorer'), findsOneWidget);
   });
 }
