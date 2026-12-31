@@ -8,6 +8,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final storage = await ProgressStorageService.init();
   final appState = AppState(storage: storage);
-  await appState.hydrate(autoGuestFallback: true);
+  await appState.hydrate();
   runApp(MindoraApp(appState: appState));
 }

@@ -2,11 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../providers/app_state.dart';
 import '../screens/home_shell.dart';
+import '../screens/login_screen.dart';
 import '../services/preferences_service.dart';
 import '../services/progress_storage_service.dart';
 import '../theme/mindora_theme.dart';
 
-/// Root widget for the Mindora application.
+/// Root widget for the Mindora application, hydrating [AppState], applying
+/// [ThemeMode], and switching reactively between [LoginScreen] and [HomeShell].
 class MindoraApp extends StatefulWidget {
   const MindoraApp({
     super.key,
@@ -39,7 +41,7 @@ class _MindoraAppState extends State<MindoraApp> {
   Future<void> _bootstrapFallbackState() async {
     final storage = await ProgressStorageService.init();
     final state = AppState(storage: storage);
-    await state.hydrate(autoGuestFallback: true);
+    await state.hydrate();
     if (!mounted) return;
     setState(() {
       _ownedAppState = state;
@@ -79,7 +81,18 @@ class _MindoraAppState extends State<MindoraApp> {
           theme: MindoraTheme.light,
           darkTheme: MindoraTheme.dark,
           themeMode: state.themeMode,
-          home: HomeShell(appState: state),
+          home: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 240),
+            child: state.isSignedIn
+                ? HomeShell(
+                    key: ValueKey('home-${state.activeProfile?.id}'),
+                    appState: state,
+                  )
+                : LoginScreen(
+                    key: const ValueKey('login'),
+                    appState: state,
+                  ),
+          ),
         );
       },
     );
