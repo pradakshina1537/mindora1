@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8f00838] - 2026-12-31 12:36:38 IST
+
+- **Progression**: `462396a` --> `5a6e7ef` --> `8f00838`
+- **Old Commit Hash**: `462396a` (changelog commit: `5a6e7ef`)
+- **New Commit Hash**: `8f00838`
+- **Timestamp (IST)**: `2026-12-31 12:36:38 IST`
+- **Commit Message**: `feat(ui): build QuizRunnerScreen and QuizResultScreen with review and retry`
+
+### Progression Summary
+Implemented QuizRunnerScreen with progress bar, live streak badge, optional per-question countdown timer, collapsible fact clue toggle, FeedbackBanner, and pinned Next/View Results bar.
+Implemented QuizResultScreen with itemized XP breakdown, formatted duration, personal best comparison, expandable answer review tiles, and Retry Missed Questions.
+Replaced temporary quiz_session_screen.dart and wired QuizSetupScreen and TopicDetailScreen.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [462396a] - 2026-12-31 12:36:38 IST
 
 - **Progression**: `fd61eeb` --> `a682113` --> `462396a`
