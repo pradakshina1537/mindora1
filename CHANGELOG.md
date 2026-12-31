@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ba21231] - 2026-12-31 12:01:26 IST
+
+- **Progression**: `5d1296e` --> `3935f6a` --> `ba21231`
+- **Old Commit Hash**: `5d1296e` (changelog commit: `3935f6a`)
+- **New Commit Hash**: `ba21231`
+- **Timestamp (IST)**: `2026-12-31 12:01:26 IST`
+- **Commit Message**: `feat(data): populate heritage_topic_data with 7 categories, 42 topics, and 84 facts`
+
+### Progression Summary
+Populated heritage_topic_data.dart and category data modules with 7 cultural heritage categories, 42 curated topics, and 84 structured learning facts.
+Every fact pairs clear factText with real-world examples and historical context.
+Added lookup and keyword search helpers.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [5d1296e] - 2026-12-31 11:57:45 IST
 
 - **Progression**: `252c2f8` --> `f337ea4` --> `5d1296e`
