@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a9a1d63] - 2026-12-31 12:19:38 IST
+
+- **Progression**: `9a47547` --> `42ca464` --> `a9a1d63`
+- **Old Commit Hash**: `9a47547` (changelog commit: `42ca464`)
+- **New Commit Hash**: `a9a1d63`
+- **Timestamp (IST)**: `2026-12-31 12:19:38 IST`
+- **Commit Message**: `feat(state): add category mastery, deltas, streak shields, and leaderboard`
+
+### Progression Summary
+Added BenchmarkScholarsData with 5 curated offline benchmark scholars and LeaderboardSort options (xp, accuracy, quizzes).
+Extended AppState with per-category mastery percentages, latest attempt improvement deltas, and streak shield management.
+Built live combined leaderboard sorting across benchmark scholars and persisted learner profiles.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [9a47547] - 2026-12-31 12:14:31 IST
 
 - **Progression**: `bb28a68` --> `65c7584` --> `9a47547`
