@@ -40,7 +40,7 @@ void main() {
 
     await tester.tap(find.text('Saved'));
     await tester.pump();
-    expect(find.text('Saved Fieldnotes (0)'), findsOneWidget);
+    expect(find.text('Bookmarked Topics (0)'), findsOneWidget);
 
     await tester.tap(find.text('Explore'));
     await tester.pump();
