@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [495f674] - 2026-12-31 12:06:36 IST
+
+- **Progression**: `1367e21` --> `8486797` --> `495f674`
+- **Old Commit Hash**: `1367e21` (changelog commit: `8486797`)
+- **New Commit Hash**: `495f674`
+- **Timestamp (IST)**: `2026-12-31 12:06:36 IST`
+- **Commit Message**: `feat(services): implement QuizEngine filtering, scoring, streaks, and XP`
+
+### Progression Summary
+Implemented QuizEngine to filter question pools by category, topic, difficulty, type, and mistake bank IDs.
+Added weighted question scoring, consecutive answer streak tracking, XP reward computation, and MM:SS/HH:MM:SS duration formatting.
+Added full session evaluation producing QuizSessionResult.
+
+### Keylogger Report
+Log file exists at setup/keylogger/Windows/logs/2026-12-31__11-00-34.log.
+Keylogger log contents were not accessed per repository workflow rules.
+
+---
+
 ## [1367e21] - 2026-12-31 12:03:32 IST
 
 - **Progression**: `c479d80` --> `e4a020a` --> `1367e21`
