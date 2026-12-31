@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'services/preferences_service.dart';
 import 'theme/mindora_theme.dart';
+import 'widgets/mindora_logo.dart';
 
 /// Root widget for the Mindora application.
 class MindoraApp extends StatefulWidget {
@@ -56,7 +57,7 @@ class _MindoraAppState extends State<MindoraApp> {
   }
 }
 
-/// Initial Mindora landing shell verifying theme and local preferences setup.
+/// Initial Mindora landing shell showcasing MindoraTheme and MindoraLogo.
 class MindoraHomeShell extends StatelessWidget {
   const MindoraHomeShell({
     super.key,
@@ -71,10 +72,11 @@ class MindoraHomeShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final feedback = HeritageFeedbackColors.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Mindora'),
+        title: const MindoraLogo.compactHeader(),
         actions: [
           IconButton(
             tooltip: 'Switch theme (${themeMode.name})',
@@ -90,38 +92,58 @@ class MindoraHomeShell extends StatelessWidget {
         ],
       ),
       body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
             child: Card(
               child: Padding(
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 28,
+                  vertical: 32,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CircleAvatar(
-                      radius: 26,
-                      backgroundColor: colors.primaryContainer,
-                      child: Icon(
-                        Icons.spa_outlined,
-                        color: colors.onPrimaryContainer,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
+                    const MindoraLogo.loginHero(),
+                    const SizedBox(height: 24),
                     Text(
                       'Welcome to Mindora',
-                      style: textTheme.headlineSmall?.copyWith(
+                      textAlign: TextAlign.center,
+                      style: textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Mindful clarity, focus, and daily reflection — configured for Android and Web.',
+                      'Mindful clarity, focus, and daily reflection — styled with parchment light & charcoal dark heritage themes.',
+                      textAlign: TextAlign.center,
                       style: textTheme.bodyMedium?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
+                    ),
+                    const SizedBox(height: 20),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        _HeritageBadge(
+                          label: 'Clarity',
+                          background: feedback.successContainer,
+                          foreground: feedback.success,
+                        ),
+                        _HeritageBadge(
+                          label: 'Focus',
+                          background: feedback.infoContainer,
+                          foreground: feedback.info,
+                        ),
+                        _HeritageBadge(
+                          label: 'Heritage',
+                          background: feedback.warningContainer,
+                          foreground: feedback.warning,
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -129,6 +151,36 @@ class MindoraHomeShell extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _HeritageBadge extends StatelessWidget {
+  const _HeritageBadge({
+    required this.label,
+    required this.background,
+    required this.foreground,
+  });
+
+  final String label;
+  final Color background;
+  final Color foreground;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              color: foreground,
+              fontWeight: FontWeight.w600,
+            ),
       ),
     );
   }
